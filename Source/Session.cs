@@ -9,7 +9,6 @@ public class CartItem
     public decimal Price;
 }
 
-// Данные о вошедшем пользователе и его неподтверждённом заказе
 public static class Session
 {
     public static int UserId;

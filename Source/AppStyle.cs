@@ -38,7 +38,6 @@ public static class AppStyle
         header.Controls.Add(logo);
         if (showUser)
         {
-            // ФИО пользователя в правом верхнем углу
             Label userLabel = new Label();
             userLabel.Text = Session.FullName;
             userLabel.Dock = DockStyle.Right;
@@ -89,7 +88,6 @@ public static class AppStyle
         return grid;
     }
 
-    // Поле, в которое можно ввести только цифры
     public static TextBox CreateNumberBox()
     {
         TextBox box = new TextBox();
@@ -106,7 +104,6 @@ public static class AppStyle
         return box;
     }
 
-    // Каждый файл картинки читается один раз
     public static Image LoadImage(string relativePath)
     {
         if (!images.ContainsKey(relativePath))

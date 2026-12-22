@@ -10,7 +10,6 @@ public class CatalogForm : Form
     ComboBox sortBox = new ComboBox();
     Button cartButton = AppStyle.CreateButton("Корзина");
 
-    // isNewOrder = true, когда каталог открыт из списка заказов для добавления заказа
     public CatalogForm(bool newOrder)
     {
         isNewOrder = newOrder;
@@ -57,7 +56,6 @@ public class CatalogForm : Form
 
     void BuildFilters()
     {
-        // Гостю поиск, фильтр и сортировка недоступны
         if (Session.IsGuest)
         {
             categoryBox.Items.Add("Все категории");
@@ -182,7 +180,6 @@ public class CatalogForm : Form
         {
             orderCreated = form.ShowDialog() == DialogResult.OK;
         }
-        // После оформления остатки и список товаров обновляются
         ReloadProducts();
         if (orderCreated && isNewOrder)
         {
@@ -201,7 +198,6 @@ public class CatalogForm : Form
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        // При закрытии каталога неподтверждённый заказ отменяется
         if (Session.Cart.Count > 0)
         {
             if (Messages.Confirm("Заказ не подтверждён. Если закрыть каталог, товары из корзины будут удалены. Продолжить?"))

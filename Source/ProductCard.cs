@@ -31,7 +31,6 @@ public class ProductCard : TableLayoutPanel
         composition.TextAlign = ContentAlignment.TopLeft;
         info.Controls.Add(composition);
 
-        // «много» - больше 5 пар по всем размерам, иначе «мало»
         string quantityText = product.TotalQuantity > 5 ? "много" : "мало";
         info.Controls.Add(CreateLabel("Количество: " + quantityText, 12));
         info.Controls.Add(CreateLabel(product.Category, 12));

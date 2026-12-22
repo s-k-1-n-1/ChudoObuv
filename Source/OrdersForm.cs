@@ -241,6 +241,7 @@ public class OrdersForm : Form
     {
         using SqliteConnection connection = Database.Open();
         using SqliteTransaction transaction = connection.BeginTransaction();
+        // Пока позиция не удалена, берём из неё количество и возвращаем на склад
         using SqliteCommand restoreCommand = Database.CreateCommand(connection, transaction, @"
             UPDATE StockItems
             SET Quantity = Quantity + (SELECT Quantity FROM OrderItems WHERE OrderItemId = @id)
